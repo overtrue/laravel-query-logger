@@ -31,7 +31,9 @@ jobs:
       - name: Show resolved versions
         run: composer show --direct
       - name: Audit dependencies
-        run: composer audit
+        run: |
+          composer audit --no-dev
+          composer audit
       - name: Pint
         run: composer check-style
       - name: PHPUnit
@@ -42,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php_version: ['8.3', '8.4', '8.5']
+        php_version: ['8.3', '8.4', '8.5', '8.6']
         dependencies: [lowest, highest]
     runs-on: ubuntu-latest
     steps:
@@ -67,6 +69,8 @@ jobs:
       - name: Show resolved versions
         run: composer show --direct
       - name: Audit dependencies
-        run: composer audit
+        run: |
+          composer audit --no-dev
+          composer audit
       - name: PHPUnit
         run: composer test
