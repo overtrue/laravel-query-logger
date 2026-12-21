@@ -6,6 +6,9 @@
         "php": "^8.3",
         "laravel/framework": "^13.0"
     },
+    "conflict": {
+        "guzzlehttp/guzzle": ">=7.0.0 <7.19.1 || >=8.0.0 <8.8.1"
+    },
     "require-dev": {
         "laravel/pint": "^1.5",
         "brainmaestro/composer-git-hooks": "dev-master",
