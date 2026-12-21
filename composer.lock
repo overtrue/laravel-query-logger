@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0aa9f816537be1e161867a13a9b9768d",
+    "content-hash": "545f5903f53135d74213baac197c76cd",
     "packages": [
         {
             "name": "brick/math",
@@ -9092,7 +9092,7 @@
     "stability-flags": {
         "brainmaestro/composer-git-hooks": 20
     },
-    "prefer-stable": true,
+    "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
         "php": "^8.3"
