@@ -7,7 +7,7 @@
 ## Requirements
 
 - PHP 8.3 or newer
-- Laravel 13
+- Laravel 13.46.0 or newer within the 13.x series
 
 Version 6 drops Laravel 12 support. Applications on Laravel 12 should use `^5.1`.
 The logging API and configuration are unchanged.
