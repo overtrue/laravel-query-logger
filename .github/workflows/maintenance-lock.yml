@@ -16,7 +16,7 @@ jobs:
           tools: composer:v2
           coverage: none
       - name: Regenerate lock metadata with Composer
-        run: composer update --lock --no-install --no-scripts --no-interaction --prefer-dist
+        run: composer update league/commonmark nesbot/carbon --with-all-dependencies --no-install --no-scripts --no-interaction --prefer-dist
       - name: Validate and audit generated lock
         run: |
           composer validate --strict
