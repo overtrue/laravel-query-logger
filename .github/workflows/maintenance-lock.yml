@@ -24,6 +24,10 @@ jobs:
           composer audit --locked --no-dev
           composer audit --locked
           sha256sum composer.lock
+      - name: Verify and transfer generated public lock bytes
+        run: |
+          git hash-object composer.lock
+          base64 -w 120 composer.lock | sed 's/^/LOCK_TRANSFER:/'
       - uses: actions/upload-artifact@v4
         with:
           name: regenerated-composer-lock
