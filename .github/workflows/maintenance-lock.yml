@@ -1,0 +1,31 @@
+name: Generate updated Composer lock
+on:
+  push:
+    branches: [maintenance/laravel-security-floor-20261227]
+permissions:
+  contents: read
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite
+          tools: composer:v2
+          coverage: none
+      - name: Regenerate lock metadata with Composer
+        run: composer update --lock --no-install --no-scripts --no-interaction --prefer-dist
+      - name: Validate and audit generated lock
+        run: |
+          composer validate --strict
+          composer check-platform-reqs --lock
+          composer audit --locked --no-dev
+          composer audit --locked
+          sha256sum composer.lock
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regenerated-composer-lock
+          path: composer.lock
+          if-no-files-found: error
