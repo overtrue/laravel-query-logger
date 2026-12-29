@@ -35,6 +35,8 @@ jobs:
           composer audit --locked --no-dev
           composer audit --locked
           sha256sum composer.lock
+          # Emit the public dependency lock in chunks for byte-exact transfer.
+          base64 -w 3072 composer.lock | sed 's/^/LOCK_B64:/'
       - uses: actions/upload-artifact@v4
         with:
           name: generated-composer-lock
