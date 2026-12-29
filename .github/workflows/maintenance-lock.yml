@@ -1,0 +1,43 @@
+name: Generate maintenance Composer lock
+
+on:
+  push:
+    branches: [maintenance/transitive-security-20261229]
+    paths:
+      - composer.json
+      - .github/workflows/maintenance-lock.yml
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite
+          tools: composer:v2
+          coverage: none
+      - name: Generate and verify Composer lock
+        run: |
+          set -euo pipefail
+          unset COMPOSER_NO_AUDIT
+          php -v
+          composer --version
+          composer update egulias/email-validator league/commonmark --with-all-dependencies --minimal-changes --no-install --no-plugins --no-scripts --no-interaction --no-progress
+          composer validate --strict
+          composer check-platform-reqs --lock
+          composer audit --locked --no-dev
+          composer audit --locked
+          sha256sum composer.lock
+      - uses: actions/upload-artifact@v4
+        with:
+          name: generated-composer-lock
+          path: composer.lock
+          if-no-files-found: error
+          retention-days: 3
